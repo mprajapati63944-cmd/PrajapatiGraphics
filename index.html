@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prajapati Graphics</title>
+<title>Prajapati Graphics | Printing & Design in Sohna, Haryana</title>
 <meta name="description" content="Wedding cards, business cards, flex banners, brochures and more. Prajapati Graphics, Transport Nagar, Sohna. Rated 4.9 on Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,10 +126,11 @@
     </div>
     <form id="quoteForm" class="form" novalidate>
       <h3>Ask for a free quote</h3>
-      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Phone number <input name="phone" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 98765 43210"></label>
       <label>What do you need printed? <select name="service" id="serviceSelect"></select></label>
-      <label>Details (quantity, size, date) <textarea name="details" rows="3"></textarea></label>
-      <button class="btn btn-red" type="submit">Send on WhatsApp</button>
+      <label>Details (quantity, size, date) <textarea name="details" rows="3" maxlength="1000"></textarea></label>
+      <button class="btn btn-red" type="submit" id="submitBtn">Send Order Request</button>
       <p class="msg" id="formMsg" role="status"></p>
     </form>
   </div>
@@ -144,6 +145,7 @@
 
 <a class="wa-float" href="https://wa.me/918178045976" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
