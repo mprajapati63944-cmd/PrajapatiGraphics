@@ -132,3 +132,62 @@ blockquote footer{margin-top:.4rem;font:400 .8rem var(--sans);color:var(--muted)
 }
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:.7rem}.perks li{border:0;padding-right:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== Motion: subtle, professional animations ===== */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes imgIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(31,168,85,.5)}70%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 16px rgba(31,168,85,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(31,168,85,0)}}
+
+/* Hero entrance */
+.hero-text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-text>:nth-child(2){animation-delay:.1s}
+.hero-text>:nth-child(3){animation-delay:.2s}
+.hero-text>:nth-child(4){animation-delay:.3s}
+.hero-text>:nth-child(5){animation-delay:.4s}
+.hero-img{animation:imgIn 1s cubic-bezier(.2,.7,.2,1) .15s backwards,float 7s ease-in-out 1.3s infinite}
+
+/* Scroll reveal (classes are added by script.js) */
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:rise .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}
+
+/* Navbar */
+.nav{transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+
+/* Buttons */
+.btn{transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.btn-red:hover{box-shadow:0 8px 20px rgba(211,34,42,.38)}
+.btn:active{transform:translateY(0)}
+
+/* Cards and images */
+.svc{transition:border-color .2s,transform .25s,box-shadow .25s}
+.svc:hover{box-shadow:0 14px 26px rgba(0,0,0,.14)}
+.svc-pic img{transition:transform .5s ease}
+.svc:hover .svc-pic img{transform:scale(1.07)}
+.why li i{display:inline-block;transition:transform .25s}
+.why li:hover i{transform:translateY(-3px) scale(1.12)}
+.perks i{display:inline-block;transition:transform .25s}
+.perks li:hover i{transform:scale(1.15)}
+.tiles img{transition:transform .35s,box-shadow .35s}
+.tiles img:hover{transform:scale(1.05);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+blockquote{transition:transform .25s,box-shadow .25s}
+blockquote:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.about-img{transition:transform .5s}
+.about-img:hover{transform:scale(1.02)}
+
+/* Form fields */
+.form input,.form select,.form textarea{transition:border-color .2s,box-shadow .2s}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(211,34,42,.15)}
+
+/* WhatsApp button gentle pulse */
+.wa-float{animation:pulse 2.8s infinite}
+
+/* Respect people who prefer less motion */
+@media(prefers-reduced-motion:reduce){
+  .hero-text>*,.hero-img,.wa-float{animation:none!important}
+  .js .reveal{opacity:1}
+  .js .reveal.in{animation:none}
+  .btn:hover,.svc:hover,.tiles img:hover,blockquote:hover,.about-img:hover,.svc:hover .svc-pic img{transform:none}
+}
