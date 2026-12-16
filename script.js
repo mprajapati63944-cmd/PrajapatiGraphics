@@ -211,3 +211,27 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-45% 0px -50% 0px" });
   Object.keys(sectionMap).forEach(id => { const s = document.getElementById(id); if (s) so2.observe(s); });
 }
+
+// ===== PWA: register the service worker and offer an "Install App" button =====
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(err => console.error("Service worker failed:", err));
+  });
+}
+const installBtn = document.getElementById("installBtn");
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  if (installBtn) installBtn.hidden = false;
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installBtn.hidden = true;
+  });
+}
+window.addEventListener("appinstalled", () => { if (installBtn) installBtn.hidden = true; });

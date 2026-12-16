@@ -191,3 +191,5 @@ blockquote:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.1
   .js .reveal.in{animation:none}
   .btn:hover,.svc:hover,.tiles img:hover,blockquote:hover,.about-img:hover,.svc:hover .svc-pic img{transform:none}
 }
+
+[hidden]{display:none!important}
