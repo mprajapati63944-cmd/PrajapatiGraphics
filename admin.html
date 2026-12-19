@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Prajapati Graphics</title>
+<link rel="icon" href="logo-mark.png">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--soft)}
+.ad{max-width:980px;margin:0 auto;padding:1.5rem 4% 4rem}
+.ad h1{font-size:1.6rem;margin-bottom:1rem}
+.box{background:#fff;border-radius:14px;padding:1.3rem;box-shadow:0 3px 12px rgba(0,0,0,.07);margin-bottom:1.2rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.item img,.ph{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#eceaea}
+.item small{color:var(--muted);display:block}
+.tag{font-size:.7rem;background:#eceaea;border-radius:99px;padding:.1rem .5rem;margin-left:.4rem}
+.item .acts{display:flex;gap:.4rem}
+.chk{display:flex!important;align-items:center;gap:.5rem}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.item{grid-template-columns:56px 1fr}.item .acts{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main class="ad">
+  <div class="row"><h1>Admin Panel</h1><button id="logout" class="btn btn-line btn-sm" type="button" hidden>Log out</button></div>
+
+  <section id="loginBox" class="box">
+    <form id="loginForm" class="form" novalidate>
+      <label>Email <input name="email" type="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn btn-red" type="submit">Log in</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="box">
+      <h2 id="formTitle">Add a sample</h2>
+      <form id="sampleForm" class="form" novalidate>
+        <div class="grid2">
+          <label>Service <select name="service" required></select></label>
+          <label>Sample name <input name="title" required maxlength="120" placeholder="e.g. Red Rose Wedding Card"></label>
+          <label>Price in rupees (leave empty for "Price on request") <input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+          <label>Price is for (quantity) <input name="unit" maxlength="60" placeholder="per 100 cards" value="per piece"></label>
+        </div>
+        <label>Photo <input name="photo" type="file" accept="image/*"></label>
+        <img id="preview" class="ph" alt="" hidden>
+        <label class="chk"><input name="active" type="checkbox" checked> Show on website</label>
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn btn-red" type="submit" id="saveBtn">Save sample</button>
+          <button class="btn btn-line" type="button" id="cancelEdit" hidden>Cancel edit</button>
+        </div>
+        <p class="msg" id="saveMsg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="box">
+      <div class="row"><h2>Your samples</h2>
+        <label style="font-size:.85rem">Show: <select id="filter"></select></label></div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="services.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

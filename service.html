@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | Prajapati Graphics</title>
+<link rel="icon" href="logo-mark.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#d3222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html" class="logo"><img src="logo-mark.png" alt=""><span class="logo-text">Prajapati<br>Graphics</span></a>
+  <div class="nav-right">
+    <a href="index.html#services" class="btn btn-line btn-sm">&larr; All services</a>
+    <button id="cartBtn" class="btn btn-red btn-sm" type="button"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<main class="sp">
+  <h1 id="svcTitle"></h1>
+  <p class="sub-left" id="svcSub">Choose a sample, add it to your cart and place your order.</p>
+  <p id="status" class="sub-left">Loading samples...</p>
+  <div id="samples" class="samples"></div>
+
+  <section id="direct" class="direct" hidden>
+    <h2>Order this service</h2>
+    <p>Samples for this service are coming soon. Tell us what you need and we will call you with a quote.</p>
+    <form id="directForm" class="form" novalidate>
+      <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Phone number <input name="phone" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+      <label>What do you need? (size, quantity, date) <textarea name="details" rows="4" maxlength="1000"></textarea></label>
+      <button class="btn btn-red" type="submit">Send Order Request</button>
+      <p class="msg" id="directMsg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<div id="shade" class="shade" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Your cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your Cart</h2><button id="closeCart" class="x" type="button" aria-label="Close cart">&times;</button></div>
+  <div id="cartLines" class="lines"></div>
+  <div class="drawer-foot">
+    <p class="total" id="cartTotal"></p>
+    <p class="msg" id="cartMsg" role="status"></p>
+    <form id="cartForm" class="form" novalidate>
+      <label>Your name <input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Phone number <input name="phone" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+      <label>Notes (optional) <textarea name="details" rows="2" maxlength="900"></textarea></label>
+      <button class="btn btn-red" type="submit">Place Order</button>
+    </form>
+  </div>
+</aside>
+
+<script src="config.js"></script>
+<script src="services.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
