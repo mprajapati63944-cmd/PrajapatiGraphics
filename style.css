@@ -226,3 +226,14 @@ blockquote:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.1
 .empty-cart{padding:1.5rem 0;color:var(--muted)}
 .drawer-foot{padding:1rem 1.2rem;border-top:1px solid var(--line);max-height:60vh;overflow:auto}
 .total{font-weight:600;margin-bottom:.6rem}
+
+/* Service page header: compact on phones so the shop name is not covered */
+@media(max-width:600px){
+  .nav{padding:.5rem 3%;gap:.5rem}
+  .logo{gap:.4rem;min-width:0}
+  .logo img{height:36px}
+  .logo-text{font-size:.95rem}
+  .nav-right{gap:.35rem}
+  .nav-right .btn{padding:.4rem .65rem;font-size:.75rem}
+  .nav-right .lbl{display:none}
+}

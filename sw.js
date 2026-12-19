@@ -1,7 +1,7 @@
 // Service worker for Prajapati Graphics.
 // Pages, CSS and JS: network first (so new GitHub changes show up), cached copy when offline.
 // Images, fonts, icons: cached copy first, refreshed in the background.
-// Supabase requests are never touched. Change CACHE to "prajapati-v2" etc. to force a full refresh.
+// Supabase requests are never touched. Change CACHE to "prajapati-v1" etc. to force a full refresh.
 const CACHE = "prajapati-v1";
 const CORE = [
   "/", "/index.html", "/style.css", "/script.js", "/config.js",
